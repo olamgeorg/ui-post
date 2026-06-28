@@ -1,0 +1,140 @@
+<!-- ============================================ -->
+<!-- FILE 1: index.html                          -->
+<!-- ============================================ -->
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=yes" />
+    <title>UI Post-UTME · Quiz</title>
+    <link rel="manifest" href="data:application/json;base64,ewogICJuYW1lIjogIlVJIFBvc3QtVVRNRSBRdWl6IiwKICAic2hvcnRfbmFtZSI6ICJVSS1RdWl6IiwKICAiZGVzY3JpcHRpb24iOiAiVW5pdmVyc2l0eSBvZiBJYmFkYW4gUG9zdC1VVE1FIHByYWN0aWNlIHRlc3RzIiwKICAic3RhcnRfdXJsIjogIi4iLAogICJkaXNwbGF5IjogInN0YW5kYWxvbmUiLAogICJiYWNrZ3JvdW5kX2NvbG9yIjogIiNmOGZhZmMiLAogICJ0aGVtZV9jb2xvciI6ICIjMWEyMDJjIiwKICAiaWNvbnMiOiBbCiAgICB7CiAgICAgICJzcmMiOiAiZGF0YTppbWFnZS9zdmcreG1sLDxzdmcgeG1sbnM9J2h0dHA6Ly93d3cudzMub3JnLzIwMDAvc3ZnJyB2aWV3Qm94PScwIDAgNTEyIDUxMic+PHJlY3Qgd2lkdGg9JzUxMicgaGVpZ2h0PSc1MTInIGZpbGw9JyMxYTU2Y2MnLz48dGV4dCB4PScxNTAnIHk9JzMyMCcgZm9udC1zaXplPScyMDAnIGZpbGw9J3doaXRlJyBmb250LWZhbWlseT0nc2Fucy1zZXJpZic+4oKsPC90ZXh0Pjwvc3ZnPiIsCiAgICAgICJzaXplcyI6ICI1MTJ4NTEyIiwKICAgICAgInR5cGUiOiAiaW1hZ2Uvc3ZnK3htbCIsCiAgICAgICJwdXJwb3NlIjogImFueSBtYXNrIGFueWxhbmciCiAgICB9CiAgXQp9" />
+    <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+    <div id="root">
+        <!-- Navigation -->
+        <nav class="nav-bar" id="mainNav">
+            <div class="nav-brand">🏛️ UI Post-UTME</div>
+            <div class="nav-links">
+                <button class="nav-btn active" data-page="home">🏠 Home</button>
+                <button class="nav-btn" data-page="practice">📝 Practice</button>
+                <button class="nav-btn" data-page="exam">🎯 Exam</button>
+                <button class="nav-btn" data-page="settings">⚙️ Settings</button>
+            </div>
+            <div class="nav-stats" id="navStats">⭐ 0 XP</div>
+        </nav>
+
+        <!-- Pages -->
+        <div class="page-container">
+            <!-- HOME PAGE -->
+            <div class="page active" id="page-home">
+                <div class="page-header">
+                    <h2>🏛️ University of Ibadan</h2>
+                    <p>Post-UTME Practice · 2022-2025</p>
+                </div>
+                <div class="home-grid">
+                    <div class="home-card" onclick="navigateTo('practice')">
+                        <div class="home-icon">📝</div>
+                        <h3>Practice Mode</h3>
+                        <p>Learn with instant feedback & explanations</p>
+                        <span class="home-badge">200+ questions/year</span>
+                    </div>
+                    <div class="home-card" onclick="navigateTo('exam')">
+                        <div class="home-icon">🎯</div>
+                        <h3>Exam Mode</h3>
+                        <p>Timed test with final score & accuracy</p>
+                        <span class="home-badge">Randomized questions</span>
+                    </div>
+                    <div class="home-card" onclick="navigateTo('settings')">
+                        <div class="home-icon">⚙️</div>
+                        <h3>Settings</h3>
+                        <p>Theme, sound, font size & more</p>
+                        <span class="home-badge">Customize</span>
+                    </div>
+                </div>
+                <div class="home-stats">
+                    <div class="stat-item"><span>📊 Total Questions</span><strong>3,200+</strong></div>
+                    <div class="stat-item"><span>📚 Subjects</span><strong>4</strong></div>
+                    <div class="stat-item"><span>📅 Years</span><strong>2022-2025</strong></div>
+                </div>
+                <div class="footer">developed by Olamide · UI Post-UTME</div>
+            </div>
+
+            <!-- PRACTICE PAGE -->
+            <div class="page" id="page-practice">
+                <div class="page-header">
+                    <h2>📝 Practice Mode</h2>
+                    <p>Select subject & year · Instant feedback</p>
+                </div>
+                <div class="filter-bar" id="practiceFilters">
+                    <select id="practiceSubject"><option value="all">All Subjects</option><option value="economics">Economics</option><option value="english">English</option><option value="crk">CRK</option><option value="government">Government</option></select>
+                    <select id="practiceYear"><option value="all">All Years</option><option value="2022">2022</option><option value="2023">2023</option><option value="2024">2024</option><option value="2025">2025</option></select>
+                    <button class="btn btn-primary" id="practiceFilterBtn">Apply</button>
+                    <span class="filter-count" id="practiceCount">0 questions</span>
+                </div>
+                <div class="quiz-area" id="practiceArea">
+                    <div class="progress"><div class="progress-fill" id="practiceProgress" style="width:0%"></div></div>
+                    <div id="practiceDisplay"></div>
+                </div>
+            </div>
+
+            <!-- EXAM PAGE -->
+            <div class="page" id="page-exam">
+                <div class="page-header">
+                    <h2>🎯 Exam Mode</h2>
+                    <p>Timed test · No feedback until the end</p>
+                </div>
+                <div class="filter-bar" id="examFilters">
+                    <select id="examSubject"><option value="all">All Subjects</option><option value="economics">Economics</option><option value="english">English</option><option value="crk">CRK</option><option value="government">Government</option></select>
+                    <select id="examYear"><option value="all">All Years</option><option value="2022">2022</option><option value="2023">2023</option><option value="2024">2024</option><option value="2025">2025</option></select>
+                    <select id="examCount"><option value="10">10 Questions</option><option value="20">20 Questions</option><option value="30">30 Questions</option><option value="50">50 Questions</option></select>
+                    <button class="btn btn-primary" id="examFilterBtn">Start Exam</button>
+                    <span class="filter-count" id="examCountDisplay">0 questions</span>
+                </div>
+                <div class="quiz-area" id="examArea">
+                    <div class="progress"><div class="progress-fill" id="examProgress" style="width:0%"></div></div>
+                    <div id="examDisplay"></div>
+                </div>
+            </div>
+
+            <!-- SETTINGS PAGE -->
+            <div class="page" id="page-settings">
+                <div class="page-header">
+                    <h2>⚙️ Settings</h2>
+                    <p>Customize your experience</p>
+                </div>
+                <div class="settings-container">
+                    <div class="settings-card">
+                        <h3>🎨 Appearance</h3>
+                        <div class="setting-row"><label>Theme</label><select id="themeSelect"><option value="light">☀️ Light</option><option value="dark">🌙 Dark</option></select></div>
+                        <div class="setting-row"><label>Accent Color</label><input type="color" id="accentColor" value="#1a56cc" /></div>
+                        <div class="setting-row"><label>Font Size</label><input type="range" id="fontSizeSlider" min="14" max="24" value="16" /></div>
+                    </div>
+                    <div class="settings-card">
+                        <h3>🔊 Sound</h3>
+                        <div class="setting-row"><label>Click Sound</label><input type="checkbox" id="soundToggle" checked /></div>
+                        <div class="setting-row"><label>Correct Sound</label><input type="checkbox" id="correctSoundToggle" checked /></div>
+                    </div>
+                    <div class="settings-card">
+                        <h3>📊 Progress</h3>
+                        <div class="stat-row"><span>XP</span><span id="statXp">0</span></div>
+                        <div class="stat-row"><span>Streak</span><span id="statStreak">0</span></div>
+                        <div class="stat-row"><span>Accuracy</span><span id="statAccuracy">0%</span></div>
+                        <div class="stat-row"><span>Questions Answered</span><span id="statAnswered">0</span></div>
+                        <button class="btn btn-secondary" id="resetProgressBtn">Reset Progress</button>
+                    </div>
+                    <div class="settings-card">
+                        <h3>💾 About</h3>
+                        <p style="color:var(--text-secondary);">UI Post-UTME Quiz App</p>
+                        <p style="color:var(--text-secondary); font-size:0.9rem;">Developed by Olamide</p>
+                        <p style="color:var(--text-secondary); font-size:0.85rem; margin-top:8px;">Subjects: Economics, English, CRK, Government</p>
+                        <p style="color:var(--text-secondary); font-size:0.8rem;">Years: 2022 · 2023 · 2024 · 2025</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+    <script src="questions.js"></script>
+    <script src="app.js"></script>
+</body>
+</html>
